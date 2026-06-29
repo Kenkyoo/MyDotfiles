@@ -1,0 +1,56 @@
+(defwidget divide []
+  (box :class "divider"
+       :orientation "v"
+       :space-evenly true)
+)
+
+(defwidget temp []
+  (box :class "timebox"
+       :orientation "v"
+       :space-evenly false
+    (box :class "time-container"
+         :orientation "h"
+         :space-evenly false
+         :halign "center"
+         :valign "center"
+      (label :text "${lithour}" :class "content")
+      (divide)
+      (label :text "${litmin}" :class "content")
+    )
+    (box :class "date-container"
+         :orientation "h"
+         :space-evenly true
+         :halign "center"
+      (label :text "${completeday}")
+    )
+  )
+)
+
+(defwidget calendare []
+  (box :class "calendar-box"
+       :orientation "v"
+       :space-evenly false
+    (calendar :class "calendar"
+              :day calendar_day
+              :month calendar_month
+              :year calendar_year)
+  )
+)
+
+(defwidget dates []
+  (box :class "date"
+       :orientation "v"
+       :space-evenly false
+    (temp)
+    (calendare)
+  )
+)
+
+(defwindow dates
+  :geometry (geometry :x "-16px"
+                      :y "60px"
+                      :width "0px" ; automatically generated
+                      :height "0px" ; automatically generated
+                      :anchor "right top")
+  :wm-ignore true
+(dates))

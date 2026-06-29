@@ -1,0 +1,348 @@
+* {
+  all: unset;
+  transition: 200ms ease-out;
+}
+
+.main-window-box {
+  background-color: #1e1e2e;
+  border: 2px solid #f2cdcd;
+  border-radius: 20px;
+  padding: 10px;
+  font-family: "Sofia Pro", "JetBrainsMono Nerd Font", "Material Design Icons Desktop";
+}
+
+.date-box {
+  background-color: #181825;
+  margin: 10px 20px;
+  padding: 20px 10px 20px 10px;
+  border-radius: 15px;
+  color: #f2cdcd;
+}
+
+.time {
+  font-family: "Sofia Pro";
+  font-weight: bold;
+  font-size: 60px;
+}
+
+.date {
+  font-family: "Sofia Pro";
+  font-size: 20px;
+  background-color: #181825;
+}
+
+.weather-box {
+  background-color: #181825;
+  margin: 10px;
+  padding: 20px 20px 20px 10px;
+  border-radius: 15px;
+  min-width: 10px;
+}
+
+.weather-desc {
+  color: $gray;
+  font-size: 10px;
+}
+
+.weather-temp {
+  font-size: 14px;
+  color: $fg;
+  padding-top: 10px;
+}
+
+.weather-icon {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 20px;
+}
+
+.stats-box {
+  background-color: #181825;
+  margin: 5px 20px;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+.stats-header {
+  font-size: 22px;
+  font-weight: bold;
+  color: #f38ba8;
+}
+
+.volume-icon,
+.brightness-icon,
+.cpu-icon,
+.memory-icon {
+  font-size: 24px;
+  color: #a6e3a1;
+}
+
+.volume-scale trough, .brightness-scale trough, .cpu-scale trough, .memory-scale trough {
+  all: unset;
+  background-color: $gray;
+  min-height: 10px;
+  border-radius: 15px;
+  margin-left: 10px;
+}
+
+.volume-scale highlight {
+  background-color: $green;
+  border-radius: 15px;
+}
+
+.brightness-scale highlight {
+  background-color: $yellow;
+  border-radius: 15px;
+}
+
+.cpu-scale highlight {
+  background-color: $red;
+  border-radius: 15px;
+}
+
+.memory-scale highlight {
+  background-color: $blue;
+  border-radius: 15px;
+}
+
+.critical-stuff-box {
+  margin: 5px 20px;
+  border-radius: 15px;
+  background-color: #181825;
+  min-width: 50px;
+}
+
+.critical-notification-circle label {
+  padding: 40px;
+}
+
+.critical-notification-circle {
+  color: #89b4fa;
+  background-color: #89b4fa;
+  font-size: 40px;
+  margin: 20px 20px 20px 20px;
+}
+
+.critical-notification-text {
+  background-color: #89b4fa;
+  color: white;
+  border-radius: 0px 0px 15px 15px;
+  padding: 10px 0px 10px 0px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.music-art-box {
+  background-size: cover;
+  background-repeat: no-repeat;
+  min-width: 20px;
+  min-height: 20px;
+  border-radius: 17px;
+  background-position: center;
+  margin: 10px 40px;
+}
+
+.music-title {
+  margin: 10px;
+  font-size: 12px;
+  font-weight: bold;
+  color: $fg;
+}
+
+.music-artist {
+  margin: 10px 0px 0px 20px;
+  font-size: 10px;
+  color: $fg-alt;
+}
+
+.music-length {
+  margin: 90px 0px 0px 20px;
+  font-size: 12px;
+  font-weight: bold;
+  color: $fg-alt;
+}
+
+.music-stuff-box {
+  min-height: 20px;
+  border-radius: 15px;
+  background: linear-gradient(to right, $bg-alt, transparent);
+}
+
+.music-controls-box {
+  margin: 10px 30px;
+  background-color: #181825;
+  padding: 30px;
+  border-radius: 15px;
+  min-width: 12px;
+  text-shadow: 0px 0px 10px rgba(0, 0, 0, 1);
+}
+
+.music-next,
+.music-previous {
+  font-size: 15px;
+}
+
+.music-pp {
+  font-size: 14px;
+  color: #a6e3a1;
+}
+
+.music-next:hover,
+.music-previous:hover,
+.music-pp:hover {
+  color: #a6e3a1;
+}
+
+.profile-stuff-box {
+  margin: 5px 20px;
+  background-color: #181825;
+  border-radius: 15px;
+  padding: 10px;
+}
+
+.profile-img {
+  border-radius: 10px;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  min-width: 80px;
+  box-shadow: 0px 0px 30px rgba(0, 0, 0, 1);
+}
+
+.profile-stuff {
+  padding: 10px 20px;
+  font-size: 12px;
+  color: #f9e2af;
+}
+
+.profile-name {
+  font-weight: bold;
+}
+
+.seperator-box {
+  background-color: white;
+}
+
+.notification-headers {
+  padding: 20px 45px 20px 32px;
+  color: $blue;
+}
+
+.notification-headers-label {
+  font-size: 28;
+  font-weight: bold;
+  font-family: Sofia Pro;
+  text-shadow: 0px 0px 10px #000000;
+  padding: 0px 160px 0px 160px;
+}
+
+.notification-card-eventbox {
+  background-color: $gray-alt;
+  border-radius: 15px;
+}
+
+.notification-headers-clear {
+  margin: 20px 25px 25px 0px;
+  background-color: $gray-alt;
+  border-radius: 15px;
+  padding: 15px 15px 13px 15px;
+  font-size: 22px;
+  font-weight: bold;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+}
+
+.notification-headers-clear:hover {
+  background-color: $gray;
+}
+
+.notifications-empty-box {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.notifications-empty-label {
+  padding-top: 10px;
+  color: $red;
+  font-size: 30px;
+  font-weight: bold;
+  padding-left: 80px;
+  padding-right: 80px;
+}
+
+.notification-scroll-box {
+  margin: 0px 16px 0px 16px;
+}
+
+.notification-card-box {
+  padding: 20px 20px 20px 20px;
+}
+
+.notification-card-LOW {
+  background-color: $gray-alt;
+  color: $yellow;
+  padding: 0px 10px 0px 8px;
+  font-size: 30;
+  border-radius: 15px;
+}
+
+.notification-card-NORMAL {
+  background-color: $gray-alt;
+  color: $blue;
+  padding: 0px 10px 0px 8px;
+  font-size: 30;
+  border-radius: 15px;
+}
+
+.notification-card-CRITICAL {
+  background-color: $gray-alt;
+  color: $red;
+  padding: 0px 10px 0px 8px;
+  font-size: 30;
+  border-radius: 15px;
+}
+
+.notification-card-OTHER {
+  background-color: $gray-alt;
+  color: $green;
+  padding: 0px 10px 0px 8px;
+  font-size: 30;
+  border-radius: 15px;
+}
+
+.notification-summary {
+  font-weight: bold;
+  font-size: 22px;
+  padding-bottom: 10px;
+  color: $fg;
+}
+
+.notification-card-notify-close {
+  color: $red;
+  padding: 2px 2px 2px 2px;
+  font-size: 22px;
+}
+
+.notification-body {
+  color: $fg;
+  font-size: 18px;
+}
+
+.notification-image {
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  min-width: 20px;
+  border-radius: 10px;
+  margin: 16px 0px 16px 20px;
+}
+
+.notification-card-header-box {
+  background-color: $bg-alt;
+  border-radius: 15px 15px 0px 0px;
+  padding: 5px 20px 5px 20px;
+}
+
+.notification-app-name {
+  font-size: 18px;
+  font-weight: bold;
+  color: $fg;
+}

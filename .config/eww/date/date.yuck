@@ -1,0 +1,74 @@
+(defwidget image_wid []
+  (box :class "container"
+       :orientation "h"
+       :spacing 2
+    ;; IMAGEN
+    (image :path "date/images/image.png"
+           :class "image-waifu"
+           :image-width 300
+           :image-height 500)
+  )
+)
+(defwidget divider []
+  (box :class "divider"
+       :orientation "v"
+       :space-evenly true)
+)
+
+(defwidget timer []
+  (box :class "timebox"
+       :orientation "v"
+       :space-evenly true
+    (box :class "time-container"
+         :orientation "h"
+         :space-evenly false
+         :halign "center"
+         :valign "center"
+      (label :text "${lithour}" :class "content")
+      (divider)
+      (label :text "${litmin}" :class "content")
+    )
+    (box :class "date-container"
+         :orientation "v"
+         :space-evenly true
+         :halign "center"
+      (label :text "${completeday}")
+    )
+  )
+)
+
+(defwidget cal []
+  (box :class "calendar-box"
+       :orientation "v"
+       :space-evenly false
+    (calendar :class "calendar"
+              :day calendar_day
+              :month calendar_month
+              :year calendar_year)
+              (timer)
+  )
+)
+
+(defwidget date []
+  (box :class "date"
+       :orientation "h"
+       :space-evenly false
+    (image_wid)
+    (cal)
+  )
+)
+
+(defwindow date
+  :monitor 0
+  :geometry (geometry :x "25px"
+                      :y "60px"
+                      :width "300px"
+                      :height "200px"
+                      :anchor "top center")
+  :stacking "fg"
+  :windowtype "dock"
+  :reserve (struts :distance "44px" :side "top")
+  :wm-ignore false
+
+  (date)
+)

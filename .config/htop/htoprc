@@ -1,0 +1,25 @@
+# ¡Cuidado! htop sobreescribe este archivo si cambias cosas desde F2
+# Pero puedes editarlo a mano y luego cargar con htop -C (o solo abrirlo)
+
+fields=0 48 17 18 38 39 40 2 46 45 49 112 113 3 104 106 110 111 108
+sort_key=46
+sort_direction=1
+tree_view=1
+tree_view_always_by_pid=0
+all_fields_on=0
+hide_kernel_threads=1
+hide_userland_threads=0
+shadow_other_users=0
+show_thread_names=0
+show_uids=0
+account_guest_in_cpu_met=0
+detailed_cpu_time=1
+cpu_clock=1
+cpu_temp=1
+color_scheme=7
+delay=15
+max_cpu_items=0
+left_meters=AllCPUs Memory Swap
+left_meter_modes=1 1 1
+right_meters=Tasks LoadAverage Uptime DateTime
+right_meter_modes=2 2 2 2

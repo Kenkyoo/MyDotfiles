@@ -1,0 +1,7 @@
+live=true
+infinite=true
+base=1
+leaf=*,+
+color=2,3,10,11
+multiplier=8
+life=60

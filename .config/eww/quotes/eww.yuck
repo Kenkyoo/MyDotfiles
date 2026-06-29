@@ -1,0 +1,13 @@
+;; quotes
+(defpoll quote :interval "10m" "scripts/quotes")
+
+;; quote
+(defwidget quote []
+  (box :orientation "v" :space-evenly "false" :class "quote-box"
+    (label :class "quote-image" :halign "center" :text "")
+    (label :class "quote" :halign "center" :xalign "0.5" :text {quote} :wrap "true")))
+
+;; quote
+(defwindow quote :stacking "fg" :monitor 0 :focusable "false" :screen 1
+  :geometry (geometry :x 80 :y 107 :width 350 :height 235)
+  (quote))

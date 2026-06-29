@@ -1,0 +1,28 @@
+;; ===============================================
+;; WIDGET DE IMAGEN (con/sin texto)
+;; ===============================================
+(defwidget image_widget []
+  (box :class "image-container"
+       :orientation "v"
+       :spacing 2
+    ;; IMAGEN
+    (image :path "assets/image.jpg"
+           :class "image"
+           :image-width 550
+           :image-height 460)
+  )
+)
+
+(defwindow image
+  :monitor 0
+  :geometry (geometry :x "-20px"
+                      :y "50px"
+                      :width "260px"
+                      :height "400px"
+                      :anchor "top right")
+                      :stacking "fg"
+                     :windowtype "dock"
+                     :reserve (struts :distance "44px" :side "top")
+                     :wm-ignore false
+  (image_widget)
+)

@@ -1,0 +1,127 @@
+* {
+    all: unset;
+    transition: 200ms ease-in-out;
+}
+
+.powermenu {
+    background-color: $bg;
+    border-radius: 20px;
+}
+
+.greeting {
+    background-color: $bg-alt;
+    border-radius: 20px 20px 0px 0px;
+    padding: 10px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.main-buttons-box {
+    background-color: $bg-alt;
+    margin: 20px 20px 20px 20px;
+    border-radius: 20px;
+}
+
+.shutdown {
+    background-color: $bg;
+    color: $red;
+    border-radius: 30px;
+    padding: 20px;
+    margin: 20px;
+    font-size: 80px;
+}
+
+.reboot {
+    background-color: $bg;
+    color: $green;
+    border-radius: 30px;
+    padding: 20px;
+    margin: 20px 20px 20px 0px;
+    font-size: 80px;
+}
+
+.reboot:hover,
+.shutdown:hover,
+.exit:hover,
+.lock:hover,
+.close-powermenu:hover {
+    background-color: $gray-alt;
+}
+
+.exit {
+    background-color: $bg;
+    color: $blue;
+    border-radius: 30px;
+    padding: 20px;
+    margin: 20px 20px 20px 0px;
+    font-size: 80px;
+}
+
+.close-powermenu {
+    background-color: $bg;
+    color: $purple;
+    border-radius: 30px;
+    padding: 20px;
+    margin: 20px 0px 20px 20px;
+    font-size: 80px;
+}
+
+.lock {
+    background-color: $bg;
+    color: $yellow;
+    border-radius: 30px;
+    padding: 20px;
+    margin: 20px 20px 20px 0px;
+    font-size: 80px;
+}
+
+.calendar-row {
+    border: 2px solid #cba6f7;
+    border-radius: 20px;
+    box-shadow: inset 0 0 8 1px #11111b;
+    background-color: #1e1e2e;
+    padding: 10px;
+}
+
+.cal-box {
+    padding: 10px;
+    margin: 1em 0.75em 0.25em;
+    background-color: #181825;
+}
+
+.month-year {
+    font-size: 20px;
+    text-shadow: 1px 5px 10px rgba($color: #000000, $alpha: 0.5);
+    font-family: Creepster;
+    color: #f38ba8;
+    font-weight: bold;
+    margin: 10px 0px 0px 0px;
+}
+
+.day-names {
+    margin: 1em 1em 0em;
+    font-size: 15px;
+    font-weight: bold;
+    color: #a6e3a1;
+}
+
+calendar {
+    font-weight: bold;
+    &:selected {
+        color: $blue;
+    }
+    &:indeterminate {
+        color: $gray;
+    }
+}
+
+calendar.button {
+    color: $red;
+}
+
+calendar.highlight {
+	color: $green;
+	font-weight: bold;
+	padding: 20px;
+	margin: 20px;
+}

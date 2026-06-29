@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# Cierra todas las ventanas 'image'
+eww -c ~/.config/eww close-all image 2>/dev/null || true
+
+# Abre una sola
+eww -c ~/.config/eww open image

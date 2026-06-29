@@ -1,0 +1,16 @@
+;; links
+(defwidget links []
+  (box :orientation "v" :space-evenly "false" :class "genwin" :spacing 10
+    (box :orientation "h" :space-evenly "false" :class "links" :vexpand "false" :hexpand "false" :valign "center" :spacing 20
+      (button :tooltip "Open Reddit" :style "background-image :url('images/dashboard/reddit.svg');" :class "reddit" :onclick "firefox https://reddit.com")
+      (button :tooltip "Open Github" :style "background-image :url('images/dashboard/github.svg');" :class "github" :onclick "firefox https://github.com")
+      (button :tooltip "Open Youtube" :style "background-image :url('images/dashboard/youtube.svg');" :class "youtube" :onclick "firefox https://youtube.com"))
+    (box :orientation "h" :space-evenly "false" :class "links" :vexpand "false" :hexpand "false" :valign "center" :spacing 20
+      (button :tooltip "Open PhysicsWallah" :style "background-image :url('images/dashboard/study.svg');" :class "study" :onclick "firefox https://pw.live/study")
+      (button :tooltip "Open GMail" :style "background-image :url('images/dashboard/gmail.svg');" :class "gmail" :onclick "firefox https://gmail.com")
+      (button :tooltip "Open Dribble" :style "background-image :url('images/dashboard/dribble.svg');" :class "dribble" :onclick "firefox https://dribble.com"))))
+
+      ;; links
+      (defwindow links :stacking "fg" :monitor 0 :focusable "false" :screen 1
+        :geometry (geometry :x 965 :y 507 :width 300 :height 160)
+        (links))

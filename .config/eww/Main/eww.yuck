@@ -1,0 +1,71 @@
+;; variables
+(defvar window false)
+(defpoll time :interval "1s" "date '+%I %M'")
+(defpoll date :interval "1s" "date '+%A, %B %d'")
+(deflisten notifications-cards "Main/scripts/logger.zsh subscribe")
+(defpoll notifications-crits :interval "1s" "Main/scripts/logger.zsh crits")
+(defpoll weather-icon :interval "20m" "Main/scripts/weather --icon")
+(defpoll weather-temp :interval "20m" "Main/scripts/weather --temp")
+(defpoll weather-desc :interval "20m" "Main/scripts/weather --stat")
+(deflisten weather-color :initial "#7aa2f7" "Main/scripts/weather --hex")
+(defpoll calendar-day :interval "20h" "+%d")
+(defpoll calendar-year :interval "20h" "+%Y")
+(defpoll calendar-month :interval "20h" "%+B")
+(defpoll cpu :interval "1s" "Main/scripts/system --cpu")
+(defpoll memory :interval "1s" "Main/scripts/system --mem")
+(defpoll profile-image :interval "10h" "Main/scripts/details --image")
+(defpoll profile-username :interval "1h" "whoami")
+(defpoll profile-name :interval "1h" "Main/scripts/details --name")
+(defpoll profile-kernel :interval "1h" "Main/scripts/details --kernel")
+(defpoll profile-os :interval "1h" "Main/scripts/details --os")
+(defpoll music-length :interval "1s" "Main/scripts/music-length")
+(defpoll music-title :interval "1s" "Main/scripts/music-title --status")
+(defpoll music-pp :interval "1s" "Main/scripts/music-title --icon")
+(defpoll music-artist :interval "1s" "Main/scripts/music-artist")
+(defpoll music-art :interval "1s" "Main/scripts/music-art")
+
+
+;; widgets
+(defwidget main []
+  (box :class "main-window" :space-evenly "false" :orientation "h"
+    (box :class "main-window-box" :orientation "h" :width 100 :hexpand "false" :vexpand "false" :space-evenly "false"
+      (box :class "left-stuff-box" :space-evenly "false" :orientation "v" :halign "start"
+        (box :class "top-row" :orientation "h" :space-evenly "false"
+          (box :class "date-box" :space-evenly "false" :orientation "v" :hexpand "true" :vexpand "false"
+            (label :class "time" :text time)
+            (label :class "date" :text date)))
+        (box :class "second-row" :orientation "h" :space-evenly "false"
+          (box :class "stats-box" :space-evenly "false" :orientation "v" :spacing 15
+            (label :class "stats-header" :halign "start" :text "Stats")
+            (box :class "volume-stats" :hexpand "true" :vexpand "true" :space-evenly "false"
+              (label :tooltip "${volume}%" :class "volume-icon" :text "󰕾")
+              (scale :min 0 :max 101 :active false :value {volume == "" ? 0 : volume} :class "volume-scale" :width 200))
+            (box :class "brightness-stats" :hexpand "false" :vexpand "false" :space-evenly "false"
+              (label :tooltip "${brightness}%" :class "brightness-icon" :text "󰃠")
+              (scale :min 0 :max 101 :active false :value {brightness == "" ? 0 : brightness} :class "brightness-scale" :width 200))
+            (box :class "cpu-stats" :hexpand "false" :vexpand "false" :space-evenly "false"
+              (label :tooltip "${cpu}%" :class "cpu-icon" :text "󰘚")
+              (scale :min 0 :max 101 :active false :value {cpu == "" ? 0 : cpu} :class "cpu-scale" :width 200))
+            (box :class "memory-stats" :hexpand "false" :vexpand "false" :space-evenly "false"
+              (label :tooltip "${memory}%" :class "memory-icon" :text "󰍛")
+              (scale :min 0 :max 101 :active false :value {memory == "" ? 0 : memory} :class "memory-scale" :width 200))))
+        (box :class "profile-stuff-box" :space-evenly "false" :hexpand "false" :vexpand "false" :orientation "h" :height 40
+          (box :class "profile-img" :space-evenly "false" :hexpand "false" :vexpand "false" :orientation "v"
+               :style "background-image: url(\"${profile-image}\");")
+          (box :class "profile-stuff" :orientation "v" :space-evenly "false" :hexpand "false" :vexpand "false" :spacing 5
+            (label :class "profile-name" :text profile-name :halign "start")
+            (label :class "profile-os" :text profile-os :halign "start")
+            (label :class "profile-kernel" :text profile-kernel :halign "start")))))))
+
+;; windows
+(defwindow main
+  :monitor 0
+  :geometry (geometry :x "60px"
+                      :y "80px"
+                      :width "250px"
+                      :height "250px"
+                      :anchor "top left")
+  :stacking "fg"
+  :windowtype "dock"
+  :wm-ignore false
+  (main))

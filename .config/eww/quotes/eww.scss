@@ -1,0 +1,28 @@
+/** Global *******************************************/
+* {
+        all: unset;
+        transition: 200ms ease-out;
+        font-family: "Inter", "Phosphor";
+        color: #f5e0dc;
+}
+
+/** Quote ********************************************/
+.quote-image {
+        font-size: 55px;
+        padding: 10px;
+        color: #b4befe;
+}
+
+.quote {
+        padding: 30px;
+        font-weight: bold;
+        font-style: italic;
+        font-size: 30px;
+        color: #f5e0dc;
+}
+
+.quote-box {
+        background-color: #1e1e2e;
+        border: 2px solid #f2cdcd;
+        border-radius: 20px;
+}

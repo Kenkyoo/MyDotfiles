@@ -1,0 +1,18 @@
+.haiku {
+  background-color: #1e1e2e;
+  color: #f5e0dc;
+  padding: 40px;
+  min-height: 150px;
+  font-size: 17px;
+  font-family: fantasy;
+  font-style: italic;
+  border: 2px solid #f2cdcd;
+  border-radius: 10px;
+  &.background {
+    background-color: #1e1e2e;
+  }
+}
+
+.text {
+  color: #94e2d5;
+}

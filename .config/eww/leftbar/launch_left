@@ -1,0 +1,42 @@
+#!/bin/bash
+export HOME=/home/franco
+
+## Files and cmd
+FILE="/home/franco/.cache/eww_launch_side.xyz"
+EWW="/bin/eww -c $HOME/.config/eww/leftbar"
+
+# windows not in use
+# separ
+
+## window list
+w_ls="
+    main \
+    pfp \
+    sys_usg \
+    time
+"
+## Run eww daemon if not running already
+if [[ ! `pidof eww` ]]; then
+	${EWW} daemon
+	sleep 1
+fi
+
+# widgets not in use
+# apps
+# twitter
+# volume
+# fetch
+
+## Open widgets 
+run_eww() {
+    ${EWW} open-many $w_ls
+}
+
+if [[ -f "$FILE" ]]; then
+    ${EWW} close $w_ls
+    rm "$FILE"
+else
+    touch "$FILE"
+    run_eww
+fi
+

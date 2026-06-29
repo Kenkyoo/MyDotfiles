@@ -1,0 +1,39 @@
+[global_config]
+  dbus = False
+[keybindings]
+[profiles]
+  [[default]]
+    font = JetBrainsMonoNL Nerd Font Mono 10
+    show_titlebar = False
+    use_system_font = False
+  [[Catppuccin_Latte]]
+    background_color = "#eff1f5"
+    background_image = None
+    foreground_color = "#4c4f69"
+    palette = "#5c5f77:#d20f39:#40a02b:#df8e1d:#1e66f5:#ea76cb:#179299:#acb0be:#6c6f85:#d20f39:#40a02b:#df8e1d:#1e66f5:#ea76cb:#179299:#bcc0cc"
+  [[Catppuccin_Frappe]]
+    background_color = "#303446"
+    background_image = None
+    foreground_color = "#c6d0f5"
+    palette = "#51576d:#e78284:#a6d189:#e5c890:#8caaee:#f4b8e4:#81c8be:#b5bfe2:#626880:#e78284:#a6d189:#e5c890:#8caaee:#f4b8e4:#81c8be:#a5adce"
+  [[Catppuccin_Macchiato]]
+    background_color = "#24273a"
+    background_image = None
+    foreground_color = "#cad3f5"
+    palette = "#494d64:#ed8796:#a6da95:#eed49f:#8aadf4:#f5bde6:#8bd5ca:#b8c0e0:#5b6078:#ed8796:#a6da95:#eed49f:#8aadf4:#f5bde6:#8bd5ca:#a5adcb"
+  [[Catppuccin_Mocha]]
+    background_color = "#1e1e2e"
+    background_image = None
+    cursor_shape = ibeam
+    foreground_color = "#cdd6f4"
+    palette = "#45475a:#f38ba8:#a6e3a1:#f9e2af:#89b4fa:#f5c2e7:#94e2d5:#bac2de:#585b70:#f38ba8:#a6e3a1:#f9e2af:#89b4fa:#f5c2e7:#94e2d5:#a6adc8"
+[layouts]
+  [[default]]
+    [[[window0]]]
+      type = Window
+      parent = ""
+    [[[child1]]]
+      type = Terminal
+      parent = window0
+      profile = Catppuccin_Mocha
+[plugins]

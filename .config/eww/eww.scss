@@ -1,0 +1,46 @@
+* {
+  all: unset;
+}
+
+$bg: #1e1e2e;
+$bg-alt: #1e1e2e;
+$bg-alt-alt: #1e1e2e;
+$fg: #cdd6f4;
+$red: #f38ba8;
+$green: #a6e3a1;
+$yellow: #f9e2af;
+$blue: #89b4fa;
+$purple: #cba6f7;
+$cyan: #74c7ec;
+$gray: #585b70;
+$gray-alt: #6c7086;
+$fg-alt: #bac2de;
+$red-alt: #ed8796;
+$green-alt: #a6da95;
+$yellow-alt: #eed49f;
+$orange: #ef9f76;
+$orange-alt: #f5a97f;
+$blue-alt: #8aadf4;
+$purple-alt: #c6a0f6;
+$cyan-alt: #91d7e3;
+
+@import "colors.scss";
+@import "colors2.scss";
+@import "date/date.scss";
+@import "actions/actions.scss";
+@import "powermenu/powermenu.scss";
+@import "weather/weather.scss";
+@import "clock/clock.scss";
+@import "leftbar/eww.scss";
+@import "image/image.scss";
+@import "calendar/date.scss";
+@import "cheatsheet/cheatsheet.scss";
+@import "panel/eww.scss";
+@import "files/files.scss";
+@import "sysstat/sysstat.scss";
+@import "./notifications/eww.scss";
+@import "./Main/eww.scss";
+@import "./quotes/eww.scss";
+@import "./misc/eww.scss";
+@import "./apps/eww.scss";
+@import "activate/eww.scss";

@@ -1,0 +1,101 @@
+;; ***** DISK USAGE ********************************************
+
+(defpoll DISK_ROOT_TOTAL :interval "10s"  "~/.config/eww/sysstat/scripts/disk / --total")
+(defpoll DISK_ROOT_USED :interval "10s"  "~/.config/eww/sysstat/scripts/disk / --used_value")
+(defpoll DISK_ROOT_USED_PERC :interval "10s"  "~/.config/eww/sysstat/scripts/disk / --used_perc")
+(defpoll DISK_HOME_TOTAL :interval "10s"  "~/.config/eww/sysstat/scripts/disk ~/ --total")
+(defpoll DISK_HOME_USED :interval "10s"  "~/.config/eww/sysstat/scripts/disk ~/ --used_value")
+(defpoll DISK_HOME_USED_PERC :interval "10s"  "~/.config/eww/sysstat/scripts/disk ~/ --used_perc")
+
+
+;; ***** CPU MEMORY AND SWAP ***********************************
+
+(defpoll CPU :interval "10s" "~/.config/eww/sysstat/scripts/cpu")
+(defpoll MEM :interval "10s" "~/.config/eww/sysstat/scripts/mem")
+(defpoll MEM_VALUE :interval "10s" "~/.config/eww/sysstat/scripts/mem --value")
+(defpoll PROC :interval "10s" "~/.config/eww/sysstat/scripts/processes")
+(defpoll SWAP_TOTAL :interval "10s"  "~/.config/eww/sysstat/scripts/swap --total")
+(defpoll SWAP_USED :interval "10s"  "~/.config/eww/sysstat/scripts/swap --used")
+(defpoll SWAP_PERC :interval "10s"  "~/.config/eww/sysstat/scripts/swap --perc")
+
+
+;; **** Structures *****************************************
+
+(include "sysstat/struct/resourcegraph.yuck")
+
+;; **** Widgets ********************************************
+
+(include "sysstat/diskspace.yuck")
+
+;; *********************************************************
+
+
+;; **** Sys stat ********************************************
+
+(defwidget sysstat []
+	(eventbox	:onhoverlost "eww close sysstat"
+		(box :class "container"
+			 :orientation "v"
+			 :space-evenly false
+
+			(box :orientation "v"
+				 :style "padding: 10"
+				 :space-evenly "false"
+				(label	:text "System Stats"
+			            :halign "start"
+			            :style "font-size: 22px"
+			    )
+			    (label	:text " ${PROC} processes running"
+			            :halign "start"
+			            :style "font-size: 14px"
+			    )
+			)
+
+			(box :orientation "h"
+				 :space-evenly "false"
+				(box 	:orientation "v"
+						:space-evenly "false"
+		        	(resourcegraph	:title "CPU"
+		        					:description "${CPU}%"
+		        					:perc CPU
+		        					:classes "cpugraph"
+		        	)
+		        	(resourcegraph	:title "Memory"
+		        					:description "${MEM_VALUE} (${MEM}%)"
+		        					:perc MEM
+		        					:classes "memgraph"
+		        	)
+		        )
+		        (diskspace)
+			)
+			
+			(box :orientation "h"
+				 :space-evenly "false"
+				 :style "margin-top: 4px"
+				(button :onclick "./scripts/launch.sh --taskmanager"
+					" Task Manager"
+				)
+			)
+		)
+	)
+)
+
+;; **** Sidebar Window ************************************
+
+(defwindow sysstat 	:stacking "fg"
+				  	:focusable false
+				  	:screen 1
+	    		  	  :monitor 0
+  :geometry (geometry :x "-35px"
+                      :y "50px"
+                      :width "300px"
+                      :height "300px"
+                      :anchor "top right")
+  :stacking "fg"
+  :windowtype "dock"
+  :reserve (struts :distance "44px" :side "top")
+  :wm-ignore false
+					(sysstat)
+)
+
+;; *********************************************************

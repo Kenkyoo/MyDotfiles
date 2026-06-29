@@ -1,0 +1,138 @@
+--[[
+#=====================================================================================
+#
+# Date    : 06/07/2017
+# name    : Novoselic
+# Author  : Adhi Pambudi
+#           https://plus.google.com/+AdhiPambudi
+#           https://addy-dclxvi.deviantart.com
+#			https://github.com/addy-dclxvi
+# Editor  : Adhi Pambudi
+# Version : v0.01
+# License : Distributed under the terms of GNU GPL version 2 or later
+#=====================================================================================
+]]
+
+
+conky.config = {
+--##  Begin Window Settings  #####################
+own_window = true,
+own_window_type = 'desktop',
+own_window_transparent = false,  -- Debe ser false para usar ARGB
+own_window_hints = 'undecorated,below,skip_taskbar,skip_pager',
+own_window_class = 'Conky',
+own_window_title = 'Novoselic Conky',
+own_window_argb_visual = true,   -- Activa transparencia real
+own_window_argb_value = 0,
+
+minimum_width = 400,
+minimum_height = 400,
+
+gap_x = 60, 0,--## left | right
+gap_y = 200, 0,--## up | down
+
+alignment = 'top_left',
+--######################  End Window Settings  ###
+--##  Font Settings  #############################
+-- Use Xft (anti-aliased font and stuff)
+use_xft = true,
+font = 'Victor Mono:size=14',
+
+
+-- Alpha of Xft font. Must be a value at or between 1 and 0 ###
+xftalpha = 1,
+-- Force UTF8? requires XFT ###
+override_utf8_locale = true,
+
+uppercase = false,
+--########################  End Font Settings  ###
+--##  Colour Settings  ###########################
+draw_shades = false,--yes
+default_shade_color = 'white',
+
+draw_outline = false,-- amplifies text if yes
+default_outline_color = 'black',
+
+default_color = '#f2cdcd',-- White
+color0 = '#1e1e2e',-- Black
+color1 = '#f38ba8',-- Red
+color2 = '#a6e3a1c',-- Green
+color3 = '#f2cdcd',-- Yellow
+color4 = '#cba6f7',-- Blue
+color5 = '#cdd6f4',-- Text
+--######################  End Colour Settings  ###
+--##  Borders Section  ###########################
+draw_borders = false,
+-- Stippled borders?
+stippled_borders = 5,
+-- border margins
+border_inner_margin = 20,
+border_outer_margin = 0,
+-- border width
+border_width = 2,
+-- graph borders
+draw_graph_borders = true,--no
+--default_graph_size 15 40
+--#######################  End Borders Secton  ###
+--##  Miscellaneous Section  #####################
+-- Boolean value, if true, Conky will be forked to background when started.
+background = true,
+-- Adds spaces around certain objects to stop them from moving other things
+-- around, this only helps if you are using a mono font
+-- Options: right, left or none
+use_spacer = 'none',
+
+-- Default and Minimum size is 256 - needs more for single commands that
+-- "call" a lot of text IE: bash scripts
+--text_buffer_size 6144
+
+-- Subtract (file system) buffers from used memory?
+no_buffers = true,
+
+-- change GiB to G and MiB to M
+short_units = true,
+
+-- Like it says, ot pads the decimals on % values
+-- doesn't seem to work since v1.7.1
+pad_percents = 2,
+
+-- Imlib2 image cache size, in bytes. Default 4MiB Increase this value if you use
+-- $image lots. Set to 0 to disable the image cache.
+-- imlib_cache_size = 0,
+
+-- Use the Xdbe extension? (eliminates flicker)
+-- It is highly recommended to use own window with this one
+-- so double buffer won't be so big.
+double_buffer = true,
+
+--   Maximum size of user text buffer, i.e. layout below TEXT line in config file
+--  (default is 16384 bytes)
+-- max_user_text 16384
+
+-- Desired output unit of all objects displaying a temperature. Parameters are
+-- either "fahrenheit" or "celsius". The default unit is degree Celsius.
+-- temperature_unit Fahrenheit
+--################  End Miscellaneous Section  ###
+
+update_interval = 1,
+
+};
+
+conky.text = [[
+${voffset 4}${color0}${font M+ 1mn:size=24}${time %H:%M}${font}${color}
+${voffset 10}
+Hello, ${execi 60 whoami}
+
+Today will be ${execi 1800 ~/.config/conky/novoselic/res/weather}
+
+${execi 1800 ~/.config/conky/novoselic/res/weather -t}
+
+Here is some wise words for You..
+## If You prefer an editable offline quotes, replace "quote-online" with "quotes-offline"
+## You can edit the quotes value by editing the "res/quote-offline" file
+## 600 is the gap between the refresh (in seconds), You can decrease or increase the value by editing the number
+
+${execi 600 ~/.config/conky/novoselic/res/quote-online}
+
+${image ~/.config/conky/novoselic/res/bg.png -p -1,4}
+]];

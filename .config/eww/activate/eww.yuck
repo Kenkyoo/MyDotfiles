@@ -1,0 +1,16 @@
+(defwidget haiku []
+  (box
+    :orientation "v"
+    :halign "start"
+    :valign "start"
+    (label :xalign 0 :text "¿Que ha dicho el cielo?")
+    (label :xalign 0 :text "Las cuatro estaciones siguen su curso,")
+    (label :xalign 0 :text "y todo nace. ¿Que ha dicho el Cielo?")
+    (label :class "text" :xalign 0 :text  "-- Confucio")
+     ))
+
+(defwindow haiku
+  :monitor 0
+  :stacking "fg"
+  :geometry (geometry :x "60px" :y "250px" :anchor "top left")
+  (haiku))
